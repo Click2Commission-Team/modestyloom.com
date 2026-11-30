@@ -32,6 +32,8 @@ const breadcrumbsSchema = generateBreadcrumbSchema([
   description={category.description}
   image={category.image}
   schema={breadcrumbsSchema}
+  canonical={`https://modestyloom.com/categories/${category.slug}/`}
+  robots="index, follow"
 >
   <!-- Category Header Banner -->
   <div class="page-hero-banner">

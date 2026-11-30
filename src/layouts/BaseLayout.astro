@@ -14,6 +14,7 @@ interface Props {
   canonical?: string;
   type?: string;
   schema?: string;
+  robots?: string;
 }
 
 const {
@@ -22,7 +23,8 @@ const {
   image = 'https://assets.modestyloom.com/images/post-1.webp',
   canonical = Astro.url.href,
   type = 'website',
-  schema
+  schema,
+  robots = 'index, follow'
 } = Astro.props;
 
 const fullImageUrl = image.startsWith('http') ? image : `${siteConfig.url}${image}`;
@@ -36,6 +38,7 @@ const fullImageUrl = image.startsWith('http') ? image : `${siteConfig.url}${imag
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
 
     <!-- Open Graph / Facebook -->
